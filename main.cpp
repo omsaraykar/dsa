@@ -3,22 +3,17 @@ using namespace std;
 
 class Solution {
 public:
-    const long long MOD = 1000000007;
+    int countGoodSubstrings(string s) {
+        int n = s.length();
+        if (n < 3) return 0;
 
-    int countValidStrings(int n, int k) {
-        long long ans = (power(26, k) * power(25, n - k)) % MOD;
-        return (int)ans;
-    }
-
-private:
-    long long power(long long a, long long b) {
-        long long res = 1;
-        a %= MOD;
-        while (b) {
-            if (b & 1) res = (res * a) % MOD;
-            a = (a * a) % MOD;
-            b >>= 1;
+        int count = 0;
+        for (int i = 0; i < n - 2; i++) {
+            if (s[i] != s[i+1] && s[i+1] != s[i+2] && s[i+2] != s[i]) {
+                count++;
+            }
         }
-        return res;
+
+        return count;
     }
 };
